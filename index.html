@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#050809" />
+  <title>NØRD° — Recovery Beyond Limits</title>
+  <meta name="description" content="NØRD Recovery Club — Ice Bath, Infrared Sauna và Contrast Therapy tại Đà Nẵng." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Unbounded:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #050809;
+      --bg-2: #0a1012;
+      --paper: #e8f5f6;
+      --ink: #071012;
+      --text: #f2fbfc;
+      --muted: #96a7aa;
+      --ice: #9ff3ff;
+      --ice-2: #35cce9;
+      --acid: #d7ff54;
+      --heat: #ff6b3d;
+      --line: rgba(255,255,255,.13);
+      --container: min(1380px, calc(100vw - 64px));
+      --font-display: 'Unbounded', sans-serif;
+      --font-body: 'Manrope', sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: auto; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background: var(--bg);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      pointer-events: none;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; }
+    button, input, select { font: inherit; }
+    ::selection { background: var(--ice); color: #031012; }
+
+    .container { width: var(--container); margin: 0 auto; }
+    .site { position: relative; isolation: isolate; }
+
+    /* ---------- NAV ---------- */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 100;
+      height: 88px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      padding: 0 32px;
+      mix-blend-mode: difference;
+      color: #fff;
+      transition: height .35s ease;
+    }
+
+    .nav.is-compact { height: 68px; }
+
+    .logo {
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -.08em;
+    }
+
+    .logo sup { color: var(--ice); font-size: 9px; margin-left: 2px; }
+
+    .nav-center {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .nav-center a { position: relative; opacity: .72; transition: opacity .2s; }
+    .nav-center a:hover { opacity: 1; }
+
+    .nav-right {
+      justify-self: end;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .nav-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--acid);
+      box-shadow: 0 0 20px var(--acid);
+      animation: blink 1.8s ease-in-out infinite;
+    }
+
+    @keyframes blink { 50% { opacity: .25; transform: scale(.7); } }
+
+    /* ---------- HERO ---------- */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 50% 48%, rgba(63,213,239,.13), transparent 28%),
+        linear-gradient(180deg, #070b0d, #040607 78%);
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+      background-size: 8.333vw 8.333vw;
+      mask-image: radial-gradient(circle at 50% 50%, #000, transparent 76%);
+      opacity: .42;
+    }
+
+    .hero-word {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: max-content;
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: -.085em;
+      line-height: .72;
+      font-size: clamp(94px, 15vw, 250px);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(230,251,255,.83);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-word.top { top: 13%; }
+    .hero-word.bottom { bottom: 7%; color: #eefbfc; -webkit-text-stroke: 0; z-index: 5; }
+
+    .portal-wrap {
+      position: relative;
+      z-index: 3;
+      width: min(46vw, 650px);
+      aspect-ratio: 1;
+      display: grid;
+      place-items: center;
+    }
+
+    .portal-aura {
+      position: absolute;
+      inset: -19%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(93,222,245,.19), transparent 64%);
+      filter: blur(28px);
+      animation: breathe 5s ease-in-out infinite;
+    }
+
+    @keyframes breathe { 50% { transform: scale(1.11); opacity: .55; } }
+
+    .ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(160,242,255,.24);
+    }
+
+    .ring.r1 { inset: 1%; border-style: dashed; animation: spin 34s linear infinite; }
+    .ring.r2 { inset: 8%; border-color: rgba(255,255,255,.13); animation: spinReverse 24s linear infinite; }
+    .ring.r3 { inset: 15%; border-width: 2px; border-color: rgba(138,239,255,.42); box-shadow: 0 0 60px rgba(72,210,235,.14), inset 0 0 60px rgba(72,210,235,.08); }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes spinReverse { to { transform: rotate(-360deg); } }
+
+    .portal-tick {
+      position: absolute;
+      inset: 4.5%;
+      border-radius: 50%;
+      background: repeating-conic-gradient(from 0deg, rgba(210,248,255,.62) 0deg 1deg, transparent 1deg 7.5deg);
+      mask: radial-gradient(circle, transparent 64%, #000 65% 68%, transparent 69%);
+      opacity: .44;
+    }
+
+    .portal-image {
+      position: relative;
+      width: 68%;
+      aspect-ratio: .84;
+      overflow: hidden;
+      border-radius: 46% 46% 12% 12% / 38% 38% 12% 12%;
+      clip-path: polygon(9% 0, 91% 0, 100% 18%, 91% 100%, 9% 100%, 0 18%);
+      background: #0e171a;
+      box-shadow: 0 38px 100px rgba(0,0,0,.65);
+    }
+
+    .portal-image img {
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% center;
+      filter: grayscale(.25) saturate(.75) contrast(1.16);
+      transform: scale(1.1);
+    }
+
+    .portal-image::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(180deg, rgba(2,9,11,.05), rgba(3,8,10,.72)),
+        linear-gradient(90deg, rgba(100,224,244,.16), transparent 35%, transparent 70%, rgba(100,224,244,.08));
+    }
+
+    .portal-image::after {
+      content: '';
+      position: absolute;
+      z-index: 2;
+      left: -20%; right: -20%; bottom: -3%;
+      height: 22%;
+      background: radial-gradient(ellipse at center, rgba(158,243,255,.76), rgba(50,185,211,.18) 45%, transparent 70%);
+      filter: blur(10px);
+      opacity: .75;
+    }
+
+    .temp-orbit {
+      position: absolute;
+      right: -4%;
+      top: 39%;
+      z-index: 8;
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      transform: rotate(-7deg);
+    }
+
+    .temp-orbit strong {
+      font-family: var(--font-display);
+      font-size: clamp(54px, 6vw, 88px);
+      letter-spacing: -.09em;
+      line-height: .8;
+    }
+
+    .temp-orbit span { color: var(--ice); font-size: 18px; font-weight: 800; margin-bottom: 7px; }
+
+    .orbit-label {
+      position: absolute;
+      z-index: 8;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #b5c6c9;
+      white-space: nowrap;
+    }
+
+    .orbit-label.one { left: -5%; top: 18%; transform: rotate(-18deg); }
+    .orbit-label.two { right: -7%; bottom: 17%; transform: rotate(17deg); }
+
+    .hero-note {
+      position: absolute;
+      z-index: 8;
+      left: 3vw;
+      bottom: 9.5%;
+      width: min(300px, 28vw);
+    }
+
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--ice);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before { content: ''; width: 42px; height: 1px; background: currentColor; }
+
+    .hero-note p {
+      margin: 0;
+      color: #afbec1;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      position: absolute;
+      z-index: 8;
+      right: 3vw;
+      bottom: 8%;
+      width: 144px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.36);
+      color: #071012;
+      background: var(--acid);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-align: center;
+      transform: rotate(-12deg);
+      transition: transform .35s ease, box-shadow .35s ease;
+      box-shadow: 0 0 0 10px rgba(215,255,84,.06);
+    }
+
+    .hero-cta:hover { transform: rotate(0deg) scale(1.06); box-shadow: 0 0 55px rgba(215,255,84,.28); }
+
+    .hero-index {
+      position: absolute;
+      right: 32px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 9;
+      display: grid;
+      gap: 10px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      color: #69787b;
+    }
+
+    .hero-index span.active { color: var(--ice); }
+
+    .ticker {
+      position: absolute;
+      inset: auto 0 0;
+      z-index: 10;
+      height: 42px;
+      overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,.13);
+      background: rgba(5,8,9,.74);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 24s linear infinite;
+      white-space: nowrap;
+      font-family: var(--font-display);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #c6d5d7;
+    }
+
+    .ticker-track span { padding-right: 45px; }
+    .ticker-track b { color: var(--ice); padding: 0 12px; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+
+    /* ---------- MANIFESTO ---------- */
+    .manifesto {
+      position: relative;
+      padding: 160px 0 190px;
+      background: var(--paper);
+      color: var(--ink);
+      overflow: hidden;
+    }
+
+    .manifesto::before {
+      content: 'NØRD / METHOD';
+      position: absolute;
+      top: 45px;
+      right: -20px;
+      font-family: var(--font-display);
+      font-size: clamp(70px, 10vw, 150px);
+      font-weight: 800;
+      letter-spacing: -.08em;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(7,16,18,.09);
+    }
+
+    .manifesto-grid {
+      display: grid;
+      grid-template-columns: .32fr 1fr;
+      gap: 8vw;
+      align-items: start;
+    }
+
+    .manifesto-meta {
+      position: sticky;
+      top: 110px;
+      padding-top: 10px;
+    }
+
+    .manifesto-meta .label {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #4a6468;
+    }
+
+    .manifesto-meta .number {
+      margin-top: 22px;
+      font-family: var(--font-display);
+      font-size: 56px;
+      line-height: 1;
+      letter-spacing: -.08em;
+    }
+
+    .manifesto-meta .rule { height: 1px; background: rgba(7,16,18,.18); margin: 26px 0; }
+    .manifesto-meta p { margin: 0; color: #536a6e; font-size: 13px; line-height: 1.7; }
+
+    .manifesto-lines { display: grid; gap: 9px; }
+
+    .manifesto-line {
+      overflow: hidden;
+      font-family: var(--font-display);
+      font-size: clamp(44px, 6.6vw, 104px);
+      line-height: .98;
+      letter-spacing: -.075em;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .manifesto-line span { display: block; transform: translateY(112%); }
+    .manifesto-line.outline span { color: transparent; -webkit-text-stroke: 1px rgba(7,16,18,.48); }
+    .manifesto-line.accent span { color: #008fa9; }
+
+    .manifesto-foot {
+      margin-top: 70px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 34px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(7,16,18,.18);
+    }
+
+    .manifesto-foot p { margin: 0; max-width: 520px; color: #4f666a; font-size: 15px; line-height: 1.8; }
+    .manifesto-foot strong { font-family: var(--font-display); font-size: 13px; letter-spacing: -.02em; }
+
+    /* ---------- PROTOCOL ---------- */
+    .protocol { position: relative; height: 420vh; background: #071012; }
+
+    .protocol-pin {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 44% 56%;
+    }
+
+    .protocol-visual {
+      position: relative;
+      overflow: hidden;
+      border-right: 1px solid rgba(255,255,255,.12);
+      background:
+        radial-gradient(circle at 48% 45%, rgba(96,224,247,.17), transparent 32%),
+        #05090a;
+    }
+
+    .protocol-orb {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(62vh, 34vw);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(157,239,255,.25);
+      display: grid;
+      place-items: center;
+      box-shadow: inset 0 0 100px rgba(63,210,238,.06), 0 0 80px rgba(63,210,238,.08);
+    }
+
+    .protocol-orb::before,
+    .protocol-orb::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.12);
+    }
+
+    .protocol-orb::before { inset: 9%; }
+    .protocol-orb::after { inset: 18%; border-style: dashed; }
+
+    .orb-core {
+      width: 56%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 38% 30%, #e9ffff 0, #90eaf9 16%, #1a7f95 40%, #06242b 70%, #020708 100%);
+      box-shadow: 0 0 80px rgba(99,224,246,.26), inset -25px -30px 55px rgba(0,0,0,.55);
+    }
+
+    .orb-core span {
+      font-family: var(--font-display);
+      font-size: clamp(50px, 7vw, 102px);
+      font-weight: 800;
+      letter-spacing: -.1em;
+      color: #031012;
+      text-shadow: 0 1px 0 rgba(255,255,255,.4);
+    }
+
+    .orb-core sup { font-size: 18px; vertical-align: top; margin-left: 4px; }
+
+    .protocol-scale {
+      position: absolute;
+      left: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 62%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-size: 9px;
+      color: #66777a;
+    }
+
+    .protocol-scale::after {
+      content: '';
+      position: absolute;
+      left: 34px;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(var(--heat), rgba(255,255,255,.18) 45%, var(--ice));
+    }
+
+    .protocol-side-label {
+      position: absolute;
+      left: 28px;
+      bottom: 24px;
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: #87989b;
+    }
+
+    .protocol-content { position: relative; padding: 10vh 6vw 7vh; background: #0a1113; }
+
+    .protocol-content::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 86px 86px;
+      mask-image: linear-gradient(90deg, #000, transparent 92%);
+      pointer-events: none;
+    }
+
+    .protocol-topline {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      color: #7f9295;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    .protocol-slides { position: relative; height: calc(100% - 60px); }
+
+    .protocol-slide {
+      position: absolute;
+      inset: 0;
+      padding-top: 9vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(70px);
+      pointer-events: none;
+    }
+
+    .protocol-slide:first-child { opacity: 1; transform: none; }
+
+    .slide-no {
+      font-family: var(--font-display);
+      color: var(--ice);
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .protocol-slide h2 {
+      margin: 22px 0 26px;
+      max-width: 820px;
+      font-family: var(--font-display);
+      font-size: clamp(48px, 6.2vw, 100px);
+      line-height: .95;
+      letter-spacing: -.07em;
+      text-transform: uppercase;
+    }
+
+    .protocol-slide p { margin: 0; max-width: 610px; color: #9cafb2; font-size: 16px; line-height: 1.8; }
+
+    .slide-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid rgba(255,255,255,.14);
+    }
+
+    .metric { padding: 22px 18px 0 0; }
+    .metric + .metric { padding-left: 22px; border-left: 1px solid rgba(255,255,255,.12); }
+    .metric strong { display: block; font-family: var(--font-display); font-size: 29px; letter-spacing: -.06em; }
+    .metric span { display: block; margin-top: 7px; color: #6f8386; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+
+    /* ---------- SERVICES ---------- */
+    .services { background: var(--paper); color: var(--ink); padding: 150px 0 180px; }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr .5fr;
+      gap: 70px;
+      align-items: end;
+      margin-bottom: 80px;
+    }
+
+    .section-head .mini {
+      color: #547075;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+
+    .section-head h2 {
+      margin: 16px 0 0;
+      max-width: 960px;
+      font-family: var(--font-display);
+      font-size: clamp(56px, 7.2vw, 112px);
+      line-height: .92;
+      letter-spacing: -.075em;
+      text-transform: uppercase;
+    }
+
+    .section-head p { margin: 0; color: #4f666a; line-height: 1.8; font-size: 15px; }
+
+    .service-stack { border-top: 1px solid rgba(7,16,18,.18); }
+
+    .service-row {
+      position: relative;
+      min-height: 210px;
+      display: grid;
+      grid-template-columns: 100px 1fr auto;
+      gap: 30px;
+      align-items: center;
+      border-bottom: 1px solid rgba(7,16,18,.18);
+      overflow: hidden;
+      transition: color .35s ease, padding .35s ease;
+      cursor: pointer;
+    }
+
+    .service-row::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background:
+        linear-gradient(90deg, rgba(2,9,11,.9), rgba(2,9,11,.34)),
+        var(--image) center / cover no-repeat;
+      transform: translateY(105%);
+      transition: transform .55s cubic-bezier(.22,.8,.2,1);
+    }
+
+    .service-row:hover { color: #fff; padding: 0 28px; }
+    .service-row:hover::before { transform: translateY(0); }
+    .service-row > * { position: relative; z-index: 1; }
+
+    .service-index { font-family: var(--font-display); font-size: 12px; color: #5a7378; }
+    .service-row:hover .service-index { color: var(--ice); }
+
+    .service-name h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 66px);
+      line-height: 1;
+      letter-spacing: -.065em;
+      text-transform: uppercase;
+    }
+
+    .service-name p { margin: 12px 0 0; color: #60767a; font-size: 13px; }
+    .service-row:hover .service-name p { color: #bed0d3; }
+
+    .service-price { text-align: right; }
+    .service-price strong { display: block; font-family: var(--font-display); font-size: 24px; letter-spacing: -.05em; }
+    .service-price span { display: block; margin-top: 6px; color: #60767a; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; }
+    .service-row:hover .service-price span { color: #b9cbce; }
+
+    /* ---------- SPACE / GALLERY ---------- */
+    .space { position: relative; padding: 150px 0 170px; background: #050809; overflow: hidden; }
+
+    .space-title {
+      position: relative;
+      z-index: 5;
+      margin: 0 0 -18px;
+      font-family: var(--font-display);
+      font-size: clamp(76px, 11vw, 174px);
+      line-height: .8;
+      letter-spacing: -.085em;
+      text-transform: uppercase;
+      color: #eefafb;
+    }
+
+    .space-title span { color: transparent; -webkit-text-stroke: 1px rgba(232,250,251,.58); }
+
+    .gallery-grid {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.05fr .7fr .55fr;
+      grid-template-rows: 250px 330px 240px;
+      gap: 16px;
+      transform: rotate(-2deg) scale(1.04);
+      transform-origin: center;
+    }
+
+    .gallery-cell { position: relative; overflow: hidden; background: #111a1c; }
+    .gallery-cell img { height: 115%; object-fit: cover; filter: saturate(.72) contrast(1.12); transform: translateY(-8%); }
+    .gallery-cell::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(2,8,10,.55)); }
+
+    .gallery-cell.one { grid-row: 1 / 3; }
+    .gallery-cell.two { grid-column: 2 / 4; }
+    .gallery-cell.three { grid-column: 2; grid-row: 2 / 4; }
+    .gallery-cell.four { grid-column: 3; grid-row: 2; }
+    .gallery-cell.five { grid-column: 1; grid-row: 3; }
+    .gallery-cell.six { grid-column: 3; grid-row: 3; background: var(--acid); color: var(--ink); padding: 28px; display: flex; flex-direction: column; justify-content: space-between; }
+
+    .gallery-cell.six::after { display: none; }
+    .gallery-cell.six strong { font-family: var(--font-display); font-size: 36px; line-height: 1; letter-spacing: -.06em; }
+    .gallery-cell.six span { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+
+    .cell-label {
+      position: absolute;
+      z-index: 3;
+      left: 18px;
+      bottom: 16px;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #dce9eb;
+    }
+
+    /* ---------- MEMBERSHIP ---------- */
+    .membership { background: var(--paper); color: var(--ink); padding: 150px 0; overflow: hidden; }
+
+    .membership-shell {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      min-height: 710px;
+      border: 1px solid rgba(7,16,18,.18);
+    }
+
+    .membership-left {
+      position: relative;
+      padding: 55px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border-right: 1px solid rgba(7,16,18,.18);
+      background: #0a1113;
+      color: #fff;
+    }
+
+    .membership-left::before {
+      content: '';
+      position: absolute;
+      width: 540px;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      left: -150px;
+      bottom: -220px;
+      border: 1px solid rgba(142,235,252,.25);
+      box-shadow: 0 0 0 70px rgba(142,235,252,.035), 0 0 0 140px rgba(142,235,252,.02);
+    }
+
+    .membership-left > * { position: relative; z-index: 2; }
+    .membership-left .mini { color: var(--ice); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .membership-left h2 { margin: 22px 0 0; font-family: var(--font-display); font-size: clamp(50px, 6vw, 88px); line-height: .92; letter-spacing: -.07em; text-transform: uppercase; }
+    .membership-left p { max-width: 430px; color: #9bafb2; line-height: 1.75; }
+
+    .membership-right { display: grid; grid-template-rows: repeat(3, 1fr); }
+
+    .plan {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 20px;
+      padding: 38px 44px;
+      border-bottom: 1px solid rgba(7,16,18,.18);
+      overflow: hidden;
+      transition: background .3s ease, color .3s ease;
+    }
+
+    .plan:last-child { border-bottom: 0; }
+    .plan::after { content: '↗'; position: absolute; right: 22px; top: 18px; font-size: 20px; opacity: 0; transform: translate(-8px, 8px); transition: .3s ease; }
+    .plan:hover { background: #d7ff54; }
+    .plan:hover::after { opacity: 1; transform: none; }
+
+    .plan h3 { margin: 0; font-family: var(--font-display); font-size: clamp(28px, 3.3vw, 50px); letter-spacing: -.06em; text-transform: uppercase; }
+    .plan p { margin: 10px 0 0; color: #5a6f73; font-size: 13px; }
+    .plan-price { text-align: right; padding-right: 38px; }
+    .plan-price strong { display: block; font-family: var(--font-display); font-size: 30px; letter-spacing: -.06em; }
+    .plan-price span { font-size: 9px; letter-spacing: .14em; text-transform: uppercase; color: #5a6f73; }
+
+    /* ---------- CTA ---------- */
+    .closing {
+      position: relative;
+      min-height: 96svh;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(3,7,8,.28), rgba(3,7,8,.88)),
+        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2200&q=88') center / cover no-repeat;
+    }
+
+    .closing::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 0 21%, rgba(4,9,10,.15) 22% 33%, rgba(4,9,10,.55) 63%);
+    }
+
+    .closing-ring {
+      position: absolute;
+      left: 50%; top: 50%;
+      width: min(72vw, 820px);
+      aspect-ratio: 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.25);
+      box-shadow: 0 0 0 70px rgba(255,255,255,.025), 0 0 0 140px rgba(255,255,255,.018);
+    }
+
+    .closing-content { position: relative; z-index: 2; text-align: center; width: min(1000px, calc(100vw - 40px)); }
+    .closing-content .mini { color: var(--ice); font-size: 10px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .closing-content h2 { margin: 24px auto 34px; font-family: var(--font-display); font-size: clamp(66px, 10vw, 155px); line-height: .82; letter-spacing: -.085em; text-transform: uppercase; }
+    .closing-content h2 span { color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,.78); }
+
+    .closing-cta {
+      width: 164px;
+      aspect-ratio: 1;
+      margin: 0 auto;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--acid);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .closing-cta:hover { transform: scale(1.08) rotate(6deg); box-shadow: 0 0 80px rgba(215,255,84,.3); }
+
+    .footer {
+      position: absolute;
+      z-index: 3;
+      left: 32px;
+      right: 32px;
+      bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.2);
+      color: #aab9bc;
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    /* ---------- CURSOR ---------- */
+    .cursor {
+      position: fixed;
+      left: 0; top: 0;
+      width: 16px; height: 16px;
+      margin: -8px 0 0 -8px;
+      border-radius: 50%;
+      background: var(--acid);
+      z-index: 999;
+      pointer-events: none;
+      mix-blend-mode: difference;
+      transition: width .2s ease, height .2s ease, margin .2s ease;
+    }
+    .cursor.big { width: 54px; height: 54px; margin: -27px 0 0 -27px; }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1080px) {
+      :root { --container: min(100% - 40px, 1380px); }
+      .nav-center { display: none; }
+      .portal-wrap { width: min(64vw, 610px); }
+      .hero-note { width: 230px; }
+      .protocol-pin { grid-template-columns: 39% 61%; }
+      .protocol-content { padding-left: 5vw; padding-right: 4vw; }
+      .membership-shell { grid-template-columns: 1fr; }
+      .membership-left { min-height: 540px; border-right: 0; border-bottom: 1px solid rgba(7,16,18,.18); }
+    }
+
+    @media (max-width: 760px) {
+      :root { --container: min(100% - 24px, 1380px); }
+      .nav { height: 64px; padding: 0 14px; grid-template-columns: 1fr auto; }
+      .nav-right span:not(.nav-dot) { display: none; }
+      .hero { min-height: 920px; }
+      .hero-word { font-size: clamp(70px, 24vw, 116px); line-height: .78; }
+      .hero-word.top { top: 15%; }
+      .hero-word.bottom { bottom: 15%; }
+      .portal-wrap { width: 94vw; }
+      .portal-image { width: 64%; }
+      .temp-orbit { right: 1%; top: 42%; }
+      .orbit-label.one { left: 6%; top: 15%; }
+      .orbit-label.two { right: 2%; bottom: 15%; }
+      .hero-note { left: 18px; bottom: 8%; width: 190px; }
+      .hero-note p { font-size: 12px; }
+      .hero-cta { right: 18px; bottom: 7.5%; width: 104px; }
+      .hero-index { display: none; }
+      .ticker { height: 34px; }
+
+      .manifesto { padding: 110px 0 120px; }
+      .manifesto-grid { grid-template-columns: 1fr; gap: 50px; }
+      .manifesto-meta { position: relative; top: auto; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: end; }
+      .manifesto-meta .rule { display: none; }
+      .manifesto-meta p { grid-column: 1 / -1; }
+      .manifesto-foot { grid-template-columns: 1fr; }
+
+      .protocol { height: auto; }
+      .protocol-pin { position: relative; height: auto; display: block; }
+      .protocol-visual { min-height: 620px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+      .protocol-orb { width: 82vw; }
+      .protocol-content { padding: 80px 18px; }
+      .protocol-slides { height: auto; }
+      .protocol-slide { position: relative; opacity: 1 !important; transform: none !important; pointer-events: auto; min-height: 620px; padding: 40px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+      .protocol-slide:last-child { border-bottom: 0; }
+      .slide-metrics { grid-template-columns: 1fr; }
+      .metric + .metric { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255,255,255,.1); margin-top: 14px; padding-top: 14px; }
+
+      .services { padding: 100px 0 120px; }
+      .section-head { grid-template-columns: 1fr; gap: 28px; margin-bottom: 52px; }
+      .service-row { min-height: 180px; grid-template-columns: 42px 1fr; gap: 12px; }
+      .service-price { grid-column: 2; text-align: left; padding: 0 0 24px; }
+      .service-row:hover { padding: 0 12px; }
+
+      .space { padding: 110px 0 120px; }
+      .space-title { margin-bottom: 26px; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, 230px); transform: none; }
+      .gallery-cell.one { grid-column: 1 / 3; grid-row: 1; }
+      .gallery-cell.two { grid-column: 1; grid-row: 2; }
+      .gallery-cell.three { grid-column: 2; grid-row: 2 / 4; }
+      .gallery-cell.four { grid-column: 1; grid-row: 3; }
+      .gallery-cell.five { grid-column: 1; grid-row: 4; }
+      .gallery-cell.six { grid-column: 2; grid-row: 4; }
+
+      .membership { padding: 100px 0; }
+      .membership-left { padding: 34px 26px; min-height: 480px; }
+      .plan { grid-template-columns: 1fr; padding: 30px 24px; }
+      .plan-price { text-align: left; padding-right: 0; }
+
+      .closing { min-height: 880px; }
+      .closing-ring { width: 90vw; }
+      .closing-cta { width: 130px; }
+      .footer { left: 16px; right: 16px; flex-direction: column; align-items: flex-start; gap: 10px; }
+      .cursor { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor"></div>
+
+  <nav class="nav">
+    <a href="#top" class="logo">NØRD<sup>°</sup></a>
+    <div class="nav-center">
+      <a href="#method">Phương pháp</a>
+      <a href="#services">Liệu trình</a>
+      <a href="#space">Không gian</a>
+      <a href="#membership">Thẻ thành viên</a>
+    </div>
+    <a class="nav-right" href="#booking"><span class="nav-dot"></span><span>Đặt lịch ngay</span></a>
+  </nav>
+
+  <main class="site" id="top">
+    <section class="hero">
+      <div class="hero-grid"></div>
+      <h1 class="hero-word top">RESET</h1>
+
+      <div class="portal-wrap">
+        <div class="portal-aura"></div>
+        <div class="ring r1"></div>
+        <div class="ring r2"></div>
+        <div class="ring r3"></div>
+        <div class="portal-tick"></div>
+
+        <div class="portal-image">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1200&q=90" alt="Athlete recovery" />
+        </div>
+
+        <div class="temp-orbit"><strong>03</strong><span>°C</span></div>
+        <div class="orbit-label one">Tiếp xúc lạnh có kiểm soát</div>
+        <div class="orbit-label two">Phục hồi hệ thần kinh</div>
+      </div>
+
+      <h2 class="hero-word bottom">LIMIT</h2>
+
+      <div class="hero-note">
+        <div class="kicker">Recovery Studio · Đà Nẵng</div>
+        <p>Ice bath, infrared heat và breathwork được thiết kế thành một hệ phục hồi chính xác — cho cơ thể hoạt động ở phiên bản tốt hơn.</p>
+      </div>
+
+      <a class="hero-cta magnetic" href="#method">Bắt đầu<br />trải nghiệm ↘</a>
+
+      <div class="hero-index"><span class="active">01</span><span>02</span><span>03</span><span>04</span><span>05</span></div>
+
+      <div class="ticker">
+        <div class="ticker-track">
+          <span>Kích hoạt lạnh <b>✦</b> Hồng ngoại giãn nở <b>✦</b> Phục hồi thần kinh <b>✦</b> Phục hồi thể thao <b>✦</b> Đà Nẵng</span>
+          <span>Kích hoạt lạnh <b>✦</b> Hồng ngoại giãn nở <b>✦</b> Phục hồi thần kinh <b>✦</b> Phục hồi thể thao <b>✦</b> Đà Nẵng</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="manifesto" id="method">
+      <div class="container manifesto-grid">
+        <aside class="manifesto-meta">
+          <div>
+            <div class="label">Nguyên lý NØRD</div>
+            <div class="number">01</div>
+          </div>
+          <div class="rule"></div>
+          <p>Không chạy theo cảm giác cực đoan. Chúng tôi thiết kế nhiệt độ, thời gian và nhịp thở thành một protocol có thể đo lường.</p>
+        </aside>
+
+        <div>
+          <div class="manifesto-lines">
+            <div class="manifesto-line"><span>Stress the body.</span></div>
+            <div class="manifesto-line outline"><span>Calm the system.</span></div>
+            <div class="manifesto-line accent"><span>Return stronger.</span></div>
+          </div>
+
+          <div class="manifesto-foot">
+            <strong>Đây không phải spa.<br />Đây là recovery engineering.</strong>
+            <p>Mỗi session được dẫn dắt theo trạng thái cơ thể của bạn: kích hoạt bằng lạnh, mở rộng tuần hoàn bằng nhiệt và kết thúc bằng điều hòa hô hấp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="protocol" id="protocol">
+      <div class="protocol-pin">
+        <div class="protocol-visual">
+          <div class="protocol-scale"><span>80°</span><span>45°</span><span>20°</span><span>03°</span></div>
+          <div class="protocol-orb">
+            <div class="orb-core"><span id="orbTemp">03<sup>°</sup></span></div>
+          </div>
+          <div class="protocol-side-label">Trình tự nhiệt độ / 01—03</div>
+        </div>
+
+        <div class="protocol-content">
+          <div class="protocol-topline"><span>NØRD Protocol</span><span id="protocolCounter">01 / 03</span></div>
+
+          <div class="protocol-slides">
+            <article class="protocol-slide" data-temp="03">
+              <div>
+                <div class="slide-no">Giai đoạn 01 · Kích hoạt lạnh</div>
+                <h2>Shock less.<br />Adapt more.</h2>
+                <p>Hạ nhiệt có kiểm soát giúp tăng tỉnh táo, giảm cảm giác đau mỏi và đánh thức phản ứng thích nghi của cơ thể mà không biến buổi tập thành một thử thách vô nghĩa.</p>
+              </div>
+              <div class="slide-metrics">
+                <div class="metric"><strong>3–8°C</strong><span>Mức nhiệt tiêu chuẩn</span></div>
+                <div class="metric"><strong>3–12'</strong><span>Thời gian</span></div>
+                <div class="metric"><strong>+ Tập trung</strong><span>Phản ứng chính</span></div>
+              </div>
+            </article>
+
+            <article class="protocol-slide" data-temp="62">
+              <div>
+                <div class="slide-no">Giai đoạn 02 · Hồng ngoại giãn nở</div>
+                <h2>Open the<br />circulation.</h2>
+                <p>Nhiệt hồng ngoại đi sâu hơn cảm giác nóng bề mặt, hỗ trợ thả lỏng cơ, thúc đẩy tuần hoàn và đưa cơ thể sang trạng thái thư giãn chủ động.</p>
+              </div>
+              <div class="slide-metrics">
+                <div class="metric"><strong>55–65°C</strong><span>Mức nhiệt độ</span></div>
+                <div class="metric"><strong>25'</strong><span>Thời gian</span></div>
+                <div class="metric"><strong>↓ Căng cơ</strong><span>Phản ứng chính</span></div>
+              </div>
+            </article>
+
+            <article class="protocol-slide" data-temp="22">
+              <div>
+                <div class="slide-no">Giai đoạn 03 · Phục hồi thần kinh</div>
+                <h2>Leave calm.<br />Return ready.</h2>
+                <p>Breathwork và giai đoạn cân bằng nhiệt độ giúp hệ thần kinh chuyển từ căng thẳng sang phục hồi — để bạn rời studio tỉnh táo, nhẹ và sẵn sàng hơn.</p>
+              </div>
+              <div class="slide-metrics">
+                <div class="metric"><strong>4:6</strong><span>Nhịp thở</span></div>
+                <div class="metric"><strong>8'</strong><span>Thời gian</span></div>
+                <div class="metric"><strong>↓ Căng thẳng</strong><span>Phản ứng chính</span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <div class="mini">Chọn liệu trình của bạn</div>
+            <h2>Sessions built around your state.</h2>
+          </div>
+          <p>Không bán một công thức giống nhau cho tất cả. Chọn một session đơn lẻ hoặc để NØRD xây protocol theo mục tiêu tập luyện, công việc và nhịp sống của bạn.</p>
+        </header>
+
+        <div class="service-stack">
+          <article class="service-row" style="--image:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1800&q=86')">
+            <div class="service-index">01</div>
+            <div class="service-name"><h3>Ice Immersion</h3><p>Tiếp xúc lạnh có hướng dẫn · Kiểm soát nhịp thở · 30 phút</p></div>
+            <div class="service-price"><strong>250K</strong><span>Mỗi buổi</span></div>
+          </article>
+
+          <article class="service-row" style="--image:url('https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=1800&q=86')">
+            <div class="service-index">02</div>
+            <div class="service-name"><h3>Infrared Room</h3><p>Nhiệt sâu · Thả lỏng cơ · 40 phút</p></div>
+            <div class="service-price"><strong>300K</strong><span>Mỗi buổi</span></div>
+          </article>
+
+          <article class="service-row" style="--image:url('https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1800&q=86')">
+            <div class="service-index">03</div>
+            <div class="service-name"><h3>Contrast Circuit</h3><p>Chu trình Lạnh + Nóng · Phục hồi có hướng dẫn · 60 phút</p></div>
+            <div class="service-price"><strong>450K</strong><span>Mỗi buổi</span></div>
+          </article>
+
+          <article class="service-row" style="--image:url('https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=1800&q=86')">
+            <div class="service-index">04</div>
+            <div class="service-name"><h3>Athlete Protocol</h3><p>Đánh giá · Trình tự cá nhân hóa · Theo dõi tiến độ</p></div>
+            <div class="service-price"><strong>1.49M</strong><span>Gói tháng</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="space" id="space">
+      <div class="container">
+        <h2 class="space-title">Inside <span>NØRD.</span></h2>
+
+        <div class="gallery-grid">
+          <figure class="gallery-cell one"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1300&q=88" alt="NORD studio" /><figcaption class="cell-label">Đón khách / 01</figcaption></figure>
+          <figure class="gallery-cell two"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1300&q=88" alt="Recovery zone" /><figcaption class="cell-label">Phục hồi tập luyện / 02</figcaption></figure>
+          <figure class="gallery-cell three"><img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1000&q=88" alt="Cold therapy" /><figcaption class="cell-label">Buồng lạnh / 03</figcaption></figure>
+          <figure class="gallery-cell four"><img src="https://images.unsplash.com/photo-1600334089648-b0d9d3028eb2?auto=format&fit=crop&w=900&q=88" alt="Sauna room" /><figcaption class="cell-label">Hồng ngoại / 04</figcaption></figure>
+          <figure class="gallery-cell five"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1000&q=88" alt="Athlete" /><figcaption class="cell-label">Chuyển động / 05</figcaption></figure>
+          <div class="gallery-cell six"><span>Đà Nẵng · VN</span><strong>Thiết kế để phục hồi, không phải để trang trí.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="membership" id="membership">
+      <div class="container membership-shell">
+        <div class="membership-left">
+          <div>
+            <div class="mini">Thẻ thành viên / 2026</div>
+            <h2>Make recovery a system.</h2>
+          </div>
+          <p>Membership phù hợp cho người tập luyện thường xuyên, founder làm việc cường độ cao và bất kỳ ai muốn phục hồi trở thành một phần của lịch sống — không phải giải pháp khi đã quá mệt.</p>
+        </div>
+
+        <div class="membership-right">
+          <a href="#booking" class="plan magnetic">
+            <div><h3>Reset 04</h3><p>4 buổi / tháng · Linh hoạt chọn dịch vụ</p></div>
+            <div class="plan-price"><strong>990K</strong><span>Mỗi tháng</span></div>
+          </a>
+          <a href="#booking" class="plan magnetic">
+            <div><h3>Adapt 08</h3><p>8 buổi / tháng · Theo dõi chỉ số phục hồi</p></div>
+            <div class="plan-price"><strong>1.79M</strong><span>Mỗi tháng</span></div>
+          </a>
+          <a href="#booking" class="plan magnetic">
+            <div><h3>Unlimited</h3><p>Không giới hạn · Ưu tiên đặt lịch · Liệu trình riêng</p></div>
+            <div class="plan-price"><strong>2.99M</strong><span>Mỗi tháng</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" id="booking">
+      <div class="closing-ring"></div>
+      <div class="closing-content">
+        <div class="mini">Cơ thể bạn vốn đã biết cách phục hồi</div>
+        <h2>Give it the<br /><span>right signal.</span></h2>
+        <a class="closing-cta magnetic" href="mailto:hello@nordrecovery.vn">Đặt lịch<br />ngay ↗</a>
+      </div>
+
+      <footer class="footer">
+        <span>NØRD Recovery Club · Đà Nẵng</span>
+        <span>Thứ 2—CN / 06:00—22:00</span>
+        <span>© 2026 NØRD°</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobile = window.matchMedia('(max-width: 760px)').matches;
+
+    if (!reduceMotion) {
+      const lenis = new Lenis({
+        duration: 1.08,
+        smoothWheel: true,
+        wheelMultiplier: .92,
+        touchMultiplier: 1.2
+      });
+
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    /* Navigation */
+    ScrollTrigger.create({
+      start: 90,
+      onUpdate: self => document.querySelector('.nav').classList.toggle('is-compact', self.scroll() > 90)
+    });
+
+    /* Hero entrance */
+    if (!reduceMotion) {
+      const heroTl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+      heroTl
+        .from('.portal-wrap', { scale: .72, opacity: 0, duration: 1.4 })
+        .from('.hero-word.top', { y: -120, opacity: 0, duration: 1.15 }, '-=.95')
+        .from('.hero-word.bottom', { y: 130, opacity: 0, duration: 1.15 }, '-=1.0')
+        .from(['.hero-note', '.hero-cta', '.hero-index'], { y: 24, opacity: 0, stagger: .08, duration: .8 }, '-=.65');
+
+      gsap.to('.portal-image img', {
+        yPercent: 8,
+        scale: 1.18,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      });
+
+      gsap.to('.hero-word.top', {
+        xPercent: -8,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      });
+
+      gsap.to('.hero-word.bottom', {
+        xPercent: 8,
+        ease: 'none',
+        scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 }
+      });
+    }
+
+    /* Manifesto line reveal */
+    gsap.to('.manifesto-line span', {
+      y: 0,
+      duration: 1.15,
+      stagger: .13,
+      ease: 'power4.out',
+      scrollTrigger: { trigger: '.manifesto-lines', start: 'top 75%' }
+    });
+
+    /* Protocol: only one cinematic pinned timeline */
+    if (!isMobile && !reduceMotion) {
+      const slides = gsap.utils.toArray('.protocol-slide');
+      const orb = document.querySelector('.protocol-orb');
+      const orbCore = document.querySelector('.orb-core');
+      const temp = document.getElementById('orbTemp');
+      const counter = document.getElementById('protocolCounter');
+
+      let currentPhase = 0;
+      const syncProtocolUI = (progress) => {
+        const phase = progress < .34 ? 0 : progress < .67 ? 1 : 2;
+        if (phase === currentPhase) return;
+        currentPhase = phase;
+        temp.innerHTML = `${slides[phase].dataset.temp}<sup>°</sup>`;
+        counter.textContent = `0${phase + 1} / 03`;
+      };
+
+      const protocolTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '.protocol',
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 1.15,
+          onUpdate: self => syncProtocolUI(self.progress)
+        }
+      });
+
+      protocolTl.to(orb, { rotate: 120, duration: 1, ease: 'none' }, 0);
+
+      slides.forEach((slide, index) => {
+        if (index === 0) return;
+        const at = index;
+        protocolTl
+          .to(slides[index - 1], { opacity: 0, y: -70, duration: .34, ease: 'power2.in' }, at - .18)
+          .fromTo(slide, { opacity: 0, y: 80 }, { opacity: 1, y: 0, duration: .44, ease: 'power3.out' }, at)
+          .to(orbCore, {
+            background: index === 1
+              ? 'radial-gradient(circle at 38% 30%, #fff0de 0, #ff9c63 16%, #a33f22 42%, #34120b 72%, #080302 100%)'
+              : 'radial-gradient(circle at 38% 30%, #f1ffff 0, #b8eef4 16%, #4b9cab 42%, #102d32 72%, #030809 100%)',
+            boxShadow: index === 1
+              ? '0 0 90px rgba(255,107,61,.28), inset -25px -30px 55px rgba(0,0,0,.55)'
+              : '0 0 80px rgba(99,224,246,.22), inset -25px -30px 55px rgba(0,0,0,.55)',
+            duration: .35
+          }, at);
+      });
+    }
+
+    /* Subtle content motion */
+    gsap.utils.toArray('.service-row').forEach((row) => {
+      gsap.from(row, {
+        y: 50,
+        opacity: 0,
+        duration: .8,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: row, start: 'top 88%' }
+      });
+    });
+
+    gsap.utils.toArray('.gallery-cell img').forEach((img) => {
+      gsap.to(img, {
+        yPercent: 8,
+        ease: 'none',
+        scrollTrigger: { trigger: img.parentElement, start: 'top bottom', end: 'bottom top', scrub: .8 }
+      });
+    });
+
+    gsap.from('.membership-shell', {
+      y: 70,
+      opacity: 0,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: '.membership-shell', start: 'top 82%' }
+    });
+
+    gsap.to('.closing-ring', {
+      rotate: 110,
+      scale: 1.12,
+      ease: 'none',
+      scrollTrigger: { trigger: '.closing', start: 'top bottom', end: 'bottom top', scrub: 1 }
+    });
+
+    /* Custom cursor + magnetic targets */
+    if (window.matchMedia('(pointer:fine)').matches) {
+      const cursor = document.querySelector('.cursor');
+      window.addEventListener('mousemove', (e) => {
+        gsap.to(cursor, { x: e.clientX, y: e.clientY, duration: .16, ease: 'power2.out' });
+      });
+
+      document.querySelectorAll('a, .service-row').forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('big'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('big'));
+      });
+
+      document.querySelectorAll('.magnetic').forEach(el => {
+        el.addEventListener('mousemove', (e) => {
+          const r = el.getBoundingClientRect();
+          gsap.to(el, { x: (e.clientX - r.left - r.width / 2) * .16, y: (e.clientY - r.top - r.height / 2) * .16, duration: .25 });
+        });
+        el.addEventListener('mouseleave', () => gsap.to(el, { x: 0, y: 0, duration: .45, ease: 'elastic.out(1,.4)' }));
+      });
+    }
+  </script>
+</body>
+</html>
